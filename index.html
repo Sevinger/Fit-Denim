@@ -61,7 +61,8 @@ h2 em{font-style:italic;color:var(--gold)}
 .brand b{color:var(--gold);font-weight:500}
 .nav ul{display:flex;gap:30px;list-style:none;align-items:center}
 .nav a.link{color:#fff;text-decoration:none;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;opacity:.82;transition:.2s}
-.nav a.link:hover{opacity:1;color:var(--gold-soft)}
+.nav a.link:hover,.nav a.link[aria-current]{opacity:1;color:var(--gold-soft)}
+.nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
 .nav .cta{padding:10px 20px;font-size:.72rem}
 .burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px}
 .burger span{display:block;width:24px;height:1.5px;background:#fff;margin:6px auto;transition:.25s}
@@ -141,6 +142,8 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .preview{position:sticky;top:96px;background:var(--bg);color:#fff;border-radius:var(--radius);padding:30px;overflow:hidden}
 .preview::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 300px at 50% 35%,rgba(192,146,74,.18),transparent 70%)}
 .preview .stage{position:relative;height:400px;display:flex;justify-content:center}
+.rotation{display:grid;gap:8px;margin:16px 0;text-align:center}
+.rotation input{width:100%;accent-color:var(--gold)}
 .preview .stage svg{height:100%;width:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.35))}
 .summary{position:relative;margin-top:14px;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .summary dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
@@ -193,14 +196,9 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .c-list li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
 .c-ico{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
 .c-list small{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft)}
-.map{border:1px solid var(--line);border-radius:var(--radius);min-height:320px;position:relative;overflow:hidden;background:
-  repeating-linear-gradient(0deg,transparent 0 38px,rgba(255,255,255,.06) 38px 39px),
-  repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.06) 38px 39px),var(--bg-darker)}
-.map::before{content:"";position:absolute;left:-10%;right:-10%;top:48%;height:14px;background:rgba(255,255,255,.07);transform:rotate(-8deg)}
-.map::after{content:"";position:absolute;left:46%;top:-10%;bottom:-10%;width:10px;background:rgba(255,255,255,.07);transform:rotate(14deg)}
-.pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);z-index:2;text-align:center}
-.pin svg{margin:0 auto;color:var(--gold)}
-.pin span{display:block;margin-top:6px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;background:var(--bg-deep);padding:6px 12px;border:1px solid var(--gold);border-radius:var(--radius)}
+.c-list a{color:inherit}
+.contact .service{border:1px solid var(--line);border-radius:var(--radius);padding:28px;align-self:center}
+.service p{margin:12px 0 20px}
 
 /* ORDER */
 .order{background:var(--cream)}
@@ -293,8 +291,8 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
   <div class="wrap">
     <div>
       <span class="eyebrow">Džíny šité na míru</span>
-      <h1>Džíny, které padnou <em>přesně&nbsp;vám.</em></h1>
-      <p class="lead">Fit &amp; Denim je ateliér, kde si džíny navrhnete sami – od střihu a odstínu denimu až po barvu nití a knoflíky. My je ušijeme podle vašich měr a doručíme domů.</p>
+      <h1>RYFLE<br><em>PŘÍMO PRO TEBE</em></h1>
+      <p class="lead">Fit &amp; Denim je ateliér, kde si džíny navrhnete sami – od střihu a druhu džínoviny až po barvu nití a knoflíky. My je ušijeme podle vašich měr a pošleme Zásilkovnou.</p>
       <div class="actions">
         <a class="btn" href="#konfigurator" data-go="konfigurator">Navrhnout si džíny <span aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#proces" data-go="proces">Jak to funguje</a>
@@ -305,9 +303,9 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
   <div class="wrap">
     <div class="offer">
       <div><small>Nabízíme</small>Džíny šité podle vašich měr</div>
-      <div><small>Vybíráte</small>5 střihů a 5 odstínů denimu</div>
-      <div><small>Přidáte</small>Gravírování, výšivku, vlastní detaily</div>
-      <div><small>Doručíme</small>Až k vám domů</div>
+      <div><small>Vybíráte</small>Střih, druh a odstín džínoviny</div>
+      <div><small>Přidáte</small>Gravírování, oboustrannou výšivku, vlastní detaily</div>
+      <div><small>Doručíme</small>Zásilkovnou do Česka i na Slovensko</div>
     </div>
   </div>
 </section>
@@ -328,7 +326,7 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
       <article class="b-card reveal">
         <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l2.7 6.2 6.8.6-5.1 4.5 1.5 6.6L12 16.4 6.1 19.9l1.5-6.6L2.5 8.8l6.8-.6z"/></svg></div>
         <h3>Ušito s péčí</h3>
-        <p>Kvalitní denim, pečlivé zpracování a doručení až ke dveřím. Džíny, které vydrží roky.</p>
+        <p>Kvalitní denim, pečlivé zpracování a doručení přes Zásilkovnu. Džíny, které vydrží roky.</p>
       </article>
     </div>
   </div>
@@ -342,6 +340,8 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
       <h2>Džíny jako <em>osobní věc</em>, ne jako číslo na štítku.</h2>
       <p>Jsme malý ateliér, který věří, že dobré džíny mají sedět tomu, kdo je nosí. Ne naopak. Proto začínáme u vašich měr a vašeho vkusu – ne u regálu s velikostmi.</p>
       <p>Fit &amp; Denim vznikl z jednoduché frustrace: hodiny strávené v zkušebních kabinkách a džíny, které sedí v pase, ale ne na bocích. Rozhodli jsme se to změnit a vytvořit místo, kde si je každý navrhne sám.</p>
+      <h3>Jsme společensky odpovědná firma</h3>
+      <p>Podporujeme dětský domov.</p>
       <div class="facts">
         <div><h3>Kdo jsme</h3><p>Tým střihačů, švadlen a milovníků denimu.</p></div>
         <div><h3>Naše filozofie</h3><p>Méně kusů, víc osobnosti. Džíny na dlouhou dobu.</p></div>
@@ -375,6 +375,10 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
       </div>
       <aside class="preview" aria-label="Náhled a shrnutí">
         <div class="stage" id="stage"></div>
+        <div class="rotation">
+          <label for="rotation">Náhled 360° · <span id="viewSide">Zepředu</span></label>
+          <input id="rotation" type="range" min="0" max="360" step="5" value="0">
+        </div>
         <div class="summary"><dl id="sumList"></dl></div>
         <div class="total"><span>Cena celkem</span><strong id="price">0 Kč</strong></div>
       </aside>
@@ -404,10 +408,10 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
     </div>
     <div class="timeline">
       <div class="tstep reveal"><div class="n">01</div><div><h3>Vyberete si střih</h3><p>Skinny, slim, straight, mom nebo wide leg.</p></div></div>
-      <div class="tstep reveal"><div class="n">02</div><div><h3>Zvolíte barvu a detaily</h3><p>Odstín, výška pasu, šití, knoflíky, výšivka.</p></div></div>
+      <div class="tstep reveal"><div class="n">02</div><div><h3>Zvolíte barvu a detaily</h3><p>Druh džínoviny, odstín, výška pasu, šití, knoflíky a výšivka.</p></div></div>
       <div class="tstep reveal"><div class="n">03</div><div><h3>Zadáte své míry</h3><p>Výška, pas, boky a délka nohavic.</p></div></div>
       <div class="tstep reveal"><div class="n">04</div><div><h3>My džíny ušijeme</h3><p>Podle vašich měr a výběru v naší dílně.</p></div></div>
-      <div class="tstep reveal"><div class="n">05</div><div><h3>Džíny doručíme</h3><p>Až k vám domů, připravené k nošení.</p></div></div>
+      <div class="tstep reveal"><div class="n">05</div><div><h3>Džíny doručíme</h3><p>Přes Zásilkovnu po celém Česku i na Slovensko.</p></div></div>
     </div>
   </div>
 </section>
@@ -448,14 +452,16 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
       <h2>Pojďme si <em>popovídat</em></h2>
       <p class="lead">Nevíte si rady s mírami nebo výběrem střihu? Ozvěte se, rádi poradíme.</p>
       <ul class="c-list">
-        <li><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><div><small>Ateliér</small>Ukázková 12, 110 00 Praha 1</div></li>
-        <li><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>E-mail</small>info@fitanddenim.example</div></li>
-        <li><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><small>Telefon</small>+420 123 456 789</div></li>
-        <li><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Otevírací doba</small>Po–Pá 10:00–18:00</div></li>
+        <li><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><div><small>Ateliér</small>Adresu upřesníme</div></li>
+        <li><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>E-mail</small><a href="mailto:fit.denim@seznam.cz">fit.denim@seznam.cz</a></div></li>
+        <li><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><small>Telefon</small><a href="tel:+420774620229">774 620 229</a></div></li>
+        <li><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Otevírací doba</small>Upřesníme</div></li>
       </ul>
     </div>
-    <div class="map reveal" role="img" aria-label="Schematická mapa s polohou ateliéru">
-      <div class="pin"><svg width="40" height="52" viewBox="0 0 24 31" fill="currentColor"><path d="M12 0a10 10 0 0 0-10 10c0 7.500 10 21 10 21s10-13.500 10-21A10 10 0 0 0 12 0zm0 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg><span>Fit &amp; Denim</span></div>
+    <div class="service reveal" id="mobilni-mereni">
+      <h3>Mobilní měření pro firmy</h3>
+      <p>Přijedeme k vám do firmy, každého zájemce změříme a potom podle jeho měr ušijeme džíny.</p>
+      <a class="btn ghost" href="mailto:fit.denim@seznam.cz?subject=Mobiln%C3%AD%20m%C4%9B%C5%99en%C3%AD">Domluvit mobilní měření</a>
     </div>
   </div>
 </section>
@@ -466,7 +472,7 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
     <div class="section-head center reveal">
       <span class="eyebrow">Objednávka</span>
       <h2>Dokončete <em>objednávku</em></h2>
-      <p class="lead">Zkontrolujte svůj návrh, doplňte kontaktní údaje a máme hotovo.</p>
+      <p class="lead">Zkontrolujte svůj návrh a doplňte údaje pro doručení. Džíny posíláme Zásilkovnou do Česka i na Slovensko.</p>
     </div>
     <div class="order-grid">
       <div class="sum-box">
@@ -487,6 +493,10 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
           <div class="two">
             <div class="field"><label for="f-street">Ulice a číslo *</label><input id="f-street" type="text" autocomplete="street-address" required></div>
             <div class="field"><label for="f-city">Město *</label><input id="f-city" type="text" autocomplete="address-level2" required></div>
+          </div>
+          <div class="field">
+            <label for="f-country">Země doručení</label>
+            <select id="f-country" autocomplete="country-name"><option>Česko</option><option>Slovensko</option></select>
           </div>
           <div class="field"><label for="f-note">Poznámka</label><textarea id="f-note" rows="3"></textarea></div>
           <div class="err" id="formErr" role="alert"></div>
@@ -518,7 +528,7 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
         <li><a href="#kontakt" data-go="kontakt">Kontakt</a></li>
       </ul>
     </div>
-    <small>© 2026 Fit &amp; Denim. Ukázkový web – texty, ceny a kontakty jsou zástupné.</small>
+    <small>© 2026 Fit &amp; Denim. Fiktivní firma · ukázkový web.</small>
   </div>
 </footer>
 
@@ -542,6 +552,11 @@ const COLORS = [
   {id:'black',   name:'Černá',         hex:'#1b1b1b', price:0},
   {id:'grey',    name:'Šedá',          hex:'#7d8186', price:0}
 ];
+const FABRICS = [
+  {id:'classic', name:'Klasická džínovina', note:'Pevná bavlněná látka bez elastanu'},
+  {id:'stretch', name:'Pružná džínovina', note:'S elastanem pro volnější pohyb'},
+  {id:'heavy', name:'Těžká džínovina', note:'Silnější látka s vyšší gramáží'}
+];
 const RISES = [
   {id:'low',  name:'Nízký',   note:'Pod pupkem', price:0, top:78},
   {id:'mid',  name:'Střední', note:'Pod pasem',  price:0, top:54},
@@ -552,7 +567,7 @@ const DETAILS = [
   {id:'stitch', name:'Barva šití',      note:'Vlastní odstín nití',price:90},
   {id:'buttons',name:'Knoflíky',        note:'Vlastní povrch',     price:150},
   {id:'zip',    name:'Zip',             note:'Vlastní povrch',     price:190},
-  {id:'embroid',name:'Výšivka',         note:'Monogram na kapse', price:290},
+  {id:'embroid',name:'Výšivka z obou stran', note:'Monogram vpředu i vzadu', price:360},
   {id:'ripped', name:'Potrhaný vzhled', note:'Roztřepená kolena',  price:250}
 ];
 const STITCH = [
@@ -572,14 +587,14 @@ const MEASURES = [
   {id:'hips',   name:'Obvod boků',       min:80,  max:140, def:'', hint:'cm'},
   {id:'inseam', name:'Délka nohavic',    min:65,  max:95,  def:'', hint:'cm, od rozkroku ke kotníku'}
 ];
-const STEPS = ['Střih','Barva','Výška pasu','Detaily','Míry'];
+const STEPS = ['Střih','Denim','Výška pasu','Detaily','Míry'];
 const kc = n => n.toLocaleString('cs-CZ').replace(/ /g,' ') + ' Kč';
 const by = (arr,id) => arr.find(x=>x.id===id);
 
 /* ------------ STAV ------------ */
 const state = {
   step:0,
-  cut:'straight', color:'classic', rise:'mid',
+  cut:'straight', color:'classic', fabric:'classic', rise:'mid',
   details:{},                          // id -> true
   stitch:'gold', buttons:'gold', zip:'silver',
   engraveText:'', embroidText:'F&D',
@@ -594,7 +609,7 @@ function shade(hex,amt){ // amt -1..1
   r=Math.round((t-r)*p+r);g=Math.round((t-g)*p+g);b=Math.round((t-b)*p+b);
   return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
 }
-function jeans(o){
+function jeans(o, back=false){
   const id='j'+(++uid);
   const cut=by(CUTS,o.cut), col=by(COLORS,o.color), rise=by(RISES,o.rise);
   const d=o.details||{};
@@ -618,7 +633,7 @@ function jeans(o){
   const outer=y=>hh+(hemO-hh)*(y-hy)/(hem-hy);
   const inner=y=>3+(hemI-3)*(y-crotch)/(hem-crotch);
   const kneeY=292, kcx=(outer(kneeY)+inner(kneeY))/2;
-  let s=`<svg viewBox="26 14 148 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Náhled džínů">
+  let s=`<svg viewBox="26 14 148 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Džíny ${back ? 'zezadu' : 'zepředu'}">
   <defs>
     <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
     <linearGradient id="${id}h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".3" stop-color="#fff" stop-opacity=".08"/><stop offset=".5" stop-color="#000" stop-opacity=".06"/><stop offset=".7" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
@@ -638,6 +653,13 @@ function jeans(o){
   <path d="M${L(wh)+3} ${wt+14} L${R(wh)-3} ${wt+14}" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2"/>
   <path d="M${L(wh)+3} ${wt+3} L${R(wh)-3} ${wt+3}" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2"/>
   ${[-38,-20,20,38].map(x=>`<rect x="${cx+x-2.5}" y="${wt-2}" width="5" height="22" rx="1" fill="${shade(base,-.12)}" stroke="${dark}" stroke-width=".8"/>`).join('')}
+  ${back ? `
+  <path d="M${L(wh)} ${wt+22} L${cx} ${wt+34} L${R(wh)} ${wt+22} M${cx} ${wt+18} V${crotch}" fill="none" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2"/>
+  ${[-1,1].map(side=>{
+    const x=cx+side*27;
+    return `<path d="M${x-15} ${wt+44} h30 l-3 29 -12 8 -12 -8Z" fill="${shade(base,-.07)}" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2"/>`;
+  }).join('')}`
+  : `
   <!-- poklopec + zip -->
   <path d="M${cx+5} ${wt+17} L${cx+5} ${wt+66} Q${cx+5} ${wt+86} ${cx-14} ${wt+80}" fill="none" stroke="${stc}" stroke-width="1.1" stroke-dasharray="3 2"/>
   <line x1="${cx+1}" y1="${wt+18}" x2="${cx+1}" y2="${wt+62}" stroke="${zipC}" stroke-width="2.2" stroke-dasharray="1.6 1.2"/>
@@ -650,14 +672,15 @@ function jeans(o){
   <circle cx="${cx}" cy="${wt+9}" r="5.2" fill="${btnC}" stroke="${shade(btnC,-.35)}" stroke-width=".8"/>
   <circle cx="${cx}" cy="${wt+9}" r="3.2" fill="none" stroke="${shade(btnC,-.3)}" stroke-width=".6"/>
   ${d.engrave ? `<circle cx="${cx}" cy="${wt+9}" r="7.2" fill="none" stroke="${btnC}" stroke-width=".7"/><text x="${cx}" y="${wt+11}" text-anchor="middle" font-size="4.6" font-family="Georgia,serif" fill="${shade(btnC,-.55)}">${esc((o.engraveText||'F&D').slice(0,3))}</text>`:''}
+  `}
   <!-- švy nohavic -->
   <path d="M${L(wh)-2} ${wt+60} L${L(hemO)+2} ${hem-4}" fill="none" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2" opacity="0"/>
   <path d="M${L(hemI)-1} ${hem-10} L${L(hemO)+1} ${hem-10}" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2"/>
   <path d="M${R(hemI)+1} ${hem-10} L${R(hemO)-1} ${hem-10}" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2"/>
   <path d="M${L(hh)+3} ${hy} L${L(hemO)+3} ${hem-12}" fill="none" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2" opacity=".75"/>
   <path d="M${R(hh)-3} ${hy} L${R(hemO)-3} ${hem-12}" fill="none" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2" opacity=".75"/>
-  ${d.embroid ? `<text x="${R(hh*0.52)}" y="${wt+80}" text-anchor="middle" font-size="9" font-style="italic" font-family="Georgia,serif" fill="${(stitchC)}" transform="rotate(-6 ${R(hh*0.52)} ${wt+80})">${esc((o.embroidText||'F&D').slice(0,4))}</text>`:''}
-  ${d.ripped ? [-1,1].map(sg=>{const x=cx+sg*kcx;return `<g><path d="M${x-9} ${kneeY-8} l4 -2 3 2 4 -2 3 2 4 -1 1 6 -4 2 -3 -2 -4 2 -3 -2 -4 1z" fill="${light}" opacity=".95"/><path d="M${x-8} ${kneeY-4} h16 M${x-9} ${kneeY} h18 M${x-7} ${kneeY+4} h14" stroke="#fff" stroke-width=".7" opacity=".8" stroke-dasharray="2 1.2"/><path d="M${x-8} ${kneeY+8} l5 -2 4 2 4 -2 4 2" stroke="#fff" stroke-width=".8" fill="none" opacity=".8"/></g>`}).join('') : ''}
+  ${d.embroid ? `<text x="${R(hh*0.52)}" y="${wt+(back?66:80)}" text-anchor="middle" font-size="9" font-style="italic" font-family="Georgia,serif" fill="${(stitchC)}" transform="rotate(-6 ${R(hh*0.52)} ${wt+(back?66:80)})">${esc((o.embroidText||'F&D').slice(0,4))}</text>`:''}
+  ${!back && d.ripped ? [-1,1].map(sg=>{const x=cx+sg*kcx;return `<g><path d="M${x-9} ${kneeY-8} l4 -2 3 2 4 -2 3 2 4 -1 1 6 -4 2 -3 -2 -4 2 -3 -2 -4 1z" fill="${light}" opacity=".95"/><path d="M${x-8} ${kneeY-4} h16 M${x-9} ${kneeY} h18 M${x-7} ${kneeY+4} h14" stroke="#fff" stroke-width=".7" opacity=".8" stroke-dasharray="2 1.2"/><path d="M${x-8} ${kneeY+8} l5 -2 4 2 4 -2 4 2" stroke="#fff" stroke-width=".8" fill="none" opacity=".8"/></g>`}).join('') : ''}
   </svg>`;
   return s;
 }
@@ -687,7 +710,7 @@ function sel(label,key,arr){
 function renderStep(){
   const i=state.step; let h='';
   if(i===0) h=`<h3>Vyberte střih</h3><p class="hint">Střih určuje, jak džíny obepnou boky a nohavice.</p>`+optCards(CUTS,'cut');
-  if(i===1) h=`<h3>Vyberte barvu</h3><p class="hint">Odstín denimu, ze kterého džíny ušijeme.</p>`+optCards(COLORS,'color',o=>`<div class="sw" style="background:${o.hex}"></div>`);
+  if(i===1) h=`<h3>Vyberte džínovinu</h3><p class="hint">Zvolte druh látky a její odstín.</p>`+optCards(FABRICS,'fabric')+`<h4>Odstín</h4>`+optCards(COLORS,'color',o=>`<div class="sw" style="background:${o.hex}"></div>`);
   if(i===2) h=`<h3>Výška pasu</h3><p class="hint">Kde mají džíny sedět na těle.</p>`+optCards(RISES,'rise');
   if(i===3){
     h=`<h3>Detaily</h3><p class="hint">Vše je volitelné – přidejte, co se vám líbí.</p><div class="opts">`+DETAILS.map(o=>`<button type="button" class="opt" data-d="${o.id}" aria-pressed="${!!state.details[o.id]}"><b>${o.name}</b><small>${o.note} · +${o.price} Kč</small></button>`).join('')+`</div>`;
@@ -696,11 +719,11 @@ function renderStep(){
     if(state.details.buttons) subs.push(sel('Knoflíky','buttons',METAL));
     if(state.details.zip) subs.push(sel('Zip','zip',METAL));
     if(state.details.engrave) subs.push(`<div class="field"><label for="t-eng">Gravírování na knoflíku (max. 3 znaky)</label><input id="t-eng" type="text" maxlength="3" data-txt="engraveText" value="${esc(state.engraveText)}" placeholder="např. TK"></div>`);
-    if(state.details.embroid) subs.push(`<div class="field"><label for="t-emb">Výšivka na kapse (max. 4 znaky)</label><input id="t-emb" type="text" maxlength="4" data-txt="embroidText" value="${esc(state.embroidText)}" placeholder="např. F&D"></div>`);
+    if(state.details.embroid) subs.push(`<div class="field"><label for="t-emb">Monogram vpředu i vzadu (max. 4 znaky)</label><input id="t-emb" type="text" maxlength="4" data-txt="embroidText" value="${esc(state.embroidText)}" placeholder="např. F&D"></div>`);
     if(subs.length) h+=`<div class="sub">${subs.join('')}</div>`;
   }
   if(i===4){
-    h=`<h3>Vaše míry</h3><p class="hint">Změřte se přes spodní prádlo a páska ať těsně přiléhá. Potřebujete pomoc? Napište nám.</p><div class="measure-grid">`+MEASURES.map(m=>`<div class="field" data-f="${m.id}"><label for="m-${m.id}">${m.name} (cm)</label><input id="m-${m.id}" type="number" inputmode="decimal" min="${m.min}" max="${m.max}" step="0.5" data-m="${m.id}" value="${state.m[m.id]}"><div class="range">${m.min}–${m.max} · ${m.hint}</div></div>`).join('')+`</div>`;
+    h=`<h3>Vaše míry</h3><p class="hint">Změřte se přes spodní prádlo a páska ať těsně přiléhá. Pro firmy nabízíme <a href="#mobilni-mereni" data-go="mobilni-mereni">mobilní měření</a>.</p><div class="measure-grid">`+MEASURES.map(m=>`<div class="field" data-f="${m.id}"><label for="m-${m.id}">${m.name} (cm)</label><input id="m-${m.id}" type="number" inputmode="decimal" min="${m.min}" max="${m.max}" step="0.5" data-m="${m.id}" value="${state.m[m.id]}"><div class="range">${m.min}–${m.max} · ${m.hint}</div></div>`).join('')+`</div>`;
   }
   body.innerHTML=h;
   $('#prev').style.visibility = i===0?'hidden':'visible';
@@ -709,8 +732,24 @@ function renderStep(){
   errEl.textContent='';
   stepsBar();
 }
+const rotation = $('#rotation');
+let previewBack;
+function renderAngle(refresh=false){
+  const angle = Number(rotation.value);
+  const back = angle > 90 && angle < 270;
+  if(refresh || back !== previewBack){
+    stageEl.innerHTML = jeans(state, back);
+    previewBack = back;
+  }
+  const profile = angle === 90 || angle === 270;
+  const side = profile ? 'Z boku' : back ? 'Zezadu' : 'Zepředu';
+  stageEl.firstElementChild.style.transform = `scaleX(${Math.max(.04,Math.abs(Math.cos(angle * Math.PI / 180)))})`;
+  $('#viewSide').textContent = side;
+  rotation.setAttribute('aria-valuetext', `${angle}° · ${side}`);
+}
+rotation.addEventListener('input',()=>renderAngle());
 function renderPreview(){
-  stageEl.innerHTML=jeans({cut:state.cut,color:state.color,rise:state.rise,details:state.details,stitch:state.stitch,buttons:state.buttons,zip:state.zip,engraveText:state.engraveText,embroidText:state.embroidText});
+  renderAngle(true);
   const rows=summaryRows();
   sumEl.innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
   priceEl.textContent=kc(total());
@@ -730,6 +769,7 @@ function summaryRows(){
   const m=state.m;
   return [
     ['Střih',by(CUTS,state.cut).name],
+    ['Druh džínoviny',by(FABRICS,state.fabric).name],
     ['Barva',by(COLORS,state.color).name],
     ['Výška pasu',by(RISES,state.rise).name],
     ['Detaily',detailLabel()],
@@ -778,7 +818,7 @@ function renderPriceTable(){
   const row=(n,p,cls)=>`<tr class="${cls||''}"><td>${n}</td><td class="${p===0?'free':''}">${p===0?'v ceně':'+ '+kc(p)}</td></tr>`;
   let h=`<tr class="base"><td>Džíny na míru – základní cena</td><td>${kc(BASE)}</td></tr>`;
   h+=`<tr class="cat"><td colspan="2">Střih</td></tr>`+CUTS.map(c=>row(c.name,c.price)).join('');
-  h+=`<tr class="cat"><td colspan="2">Barva a výška pasu</td></tr>`+row('Všech 5 odstínů denimu',0)+row('Nízký, střední i vysoký pas',0);
+  h+=`<tr class="cat"><td colspan="2">Denim a výška pasu</td></tr>`+row('Všechny druhy džínoviny',0)+row('Všech 5 odstínů denimu',0)+row('Nízký, střední i vysoký pas',0);
   h+=`<tr class="cat"><td colspan="2">Detaily</td></tr>`+DETAILS.map(d=>row(d.name,d.price)).join('');
   $('#priceTable').innerHTML=h;
 }
@@ -828,7 +868,7 @@ $('#orderForm').addEventListener('submit',e=>{
   const ready=MEASURES.every(m=>{const v=parseFloat(String(state.m[m.id]).replace(',','.'));return !isNaN(v)&&v>=m.min&&v<=m.max;});
   if(!ready){ err.textContent='Nejdřív prosím zadejte své míry v konfigurátoru.'; return; }
   $('#okName').textContent=g('f-name').split(' ')[0];
-  $('#okText').textContent=orderText(g('f-name'))+`\nDoručení: ${g('f-street')}, ${g('f-zip')} ${g('f-city')}`+(g('f-note')?`\nPoznámka: ${g('f-note')}`:'');
+  $('#okText').textContent=orderText(g('f-name'))+`\nDoručení přes Zásilkovnu: ${g('f-street')}, ${g('f-zip')} ${g('f-city')}, ${g('f-country')}`+(g('f-note')?`\nPoznámka: ${g('f-note')}`:'');
   $('#orderForm').hidden=true; $('#orderOk').hidden=false;
 });
 $('#copyBtn').addEventListener('click',async()=>{
@@ -839,6 +879,7 @@ $('#copyBtn').addEventListener('click',async()=>{
 
 /* ------------ NAVIGACE ------------ */
 const nav=$('#nav');
+const navSections=[...nav.querySelectorAll('ul [data-go]')].map(link=>({link,section:document.getElementById(link.dataset.go)}));
 function go(id){
   const el=document.getElementById(id); if(!el) return;
   if(id==='objednavka') renderOrderSummary();
@@ -852,8 +893,18 @@ document.addEventListener('click',e=>{
 $('#burger').addEventListener('click',()=>{
   const o=nav.classList.toggle('open'); $('#burger').setAttribute('aria-expanded',o);
 });
-const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
-addEventListener('scroll',onScroll,{passive:true}); onScroll();
+function onScroll(){
+  nav.classList.toggle('solid',scrollY>40);
+  const offset=nav.getBoundingClientRect().bottom + 24;
+  const active=navSections.findLast(({section})=>section.getBoundingClientRect().top <= offset);
+  navSections.forEach(item=>{
+    if(item===active) item.link.setAttribute('aria-current','location');
+    else item.link.removeAttribute('aria-current');
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',onScroll);
+onScroll();
 
 /* ------------ START ------------ */
 renderPriceTable(); renderGallery(); renderStep(); renderPreview(); renderOrderSummary();
