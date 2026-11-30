@@ -85,7 +85,7 @@ h2 em{font-style:italic;color:var(--gold)}
 
 /* BENEFITS */
 .benefits{background:var(--cream);padding:96px 0}
-.b-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.b-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
 .b-card{padding:40px 34px;background:#fff;border:1px solid var(--line-dark);border-radius:var(--radius);transition:.3s}
 .b-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
 .b-card .ico{width:54px;height:54px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin-bottom:24px;color:var(--gold)}
@@ -140,9 +140,9 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .err{color:#b3402e;font-size:.9rem;margin-top:14px;min-height:1.2em}
 
 .preview{position:sticky;top:96px;background:var(--bg);color:#fff;border-radius:var(--radius);padding:30px;overflow:hidden}
-.preview::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 300px at 50% 35%,rgba(192,146,74,.18),transparent 70%)}
-.preview .stage{position:relative;height:400px;display:flex;justify-content:center}
-.rotation{display:grid;gap:8px;margin:16px 0;text-align:center}
+.preview::before{pointer-events:none;content:"";position:absolute;inset:0;background:radial-gradient(400px 300px at 50% 35%,rgba(192,146,74,.18),transparent 70%)}
+.preview .stage{touch-action:pan-y;cursor:grab;position:relative;height:400px;display:flex;justify-content:center}
+.rotation{position:relative;z-index:1;display:grid;gap:8px;margin:16px 0;text-align:center}
 .rotation input{width:100%;accent-color:var(--gold)}
 .preview .stage svg{height:100%;width:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.35))}
 .summary{position:relative;margin-top:14px;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
@@ -304,7 +304,7 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
     <div class="offer">
       <div><small>Nabízíme</small>Džíny šité podle vašich měr</div>
       <div><small>Vybíráte</small>Střih, druh a odstín džínoviny</div>
-      <div><small>Přidáte</small>Gravírování, oboustrannou výšivku, vlastní detaily</div>
+      <div><small>Přidáte</small>Gravírování, dekorativní ozdoby, vlastní detaily</div>
       <div><small>Doručíme</small>Zásilkovnou do Česka i na Slovensko</div>
     </div>
   </div>
@@ -313,21 +313,8 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
 <section class="benefits" aria-label="Hlavní výhody">
   <div class="wrap">
     <div class="b-grid">
-      <article class="b-card reveal">
-        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 17 17 3l4 4L7 21H3z"/><path d="M13 7l4 4M6 14l2 2M9 11l2 2"/></svg></div>
-        <h3>Sedí jako druhá kůže</h3>
-        <p>Obvod pasu, boků i délku nohavic zadáte vy. Žádné kompromisy mezi konfekčními velikostmi.</p>
-      </article>
-      <article class="b-card reveal">
-        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18" opacity=".5"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <h3>Každý detail podle vás</h3>
-        <p>Střih, barva, výška pasu, knoflíky, zip i výšivka. Vaše džíny nebudou mít nikde stejné.</p>
-      </article>
-      <article class="b-card reveal">
-        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l2.7 6.2 6.8.6-5.1 4.5 1.5 6.6L12 16.4 6.1 19.9l1.5-6.6L2.5 8.8l6.8-.6z"/></svg></div>
-        <h3>Ušito s péčí</h3>
-        <p>Kvalitní denim, pečlivé zpracování a doručení přes Zásilkovnu. Džíny, které vydrží roky.</p>
-      </article>
+      <article class="b-card reveal"><h3>Každý detail podle vás</h3><p>Vyberte si střih, materiál, barvu i detaily. Džíny ušijeme podle vašich měr.</p></article>
+      <article class="b-card reveal"><h3>Jsme společensky odpovědná firma</h3><p>Šijeme na objednávku, dbáme na pečlivé zpracování a omezujeme zbytečnou nadprodukci.</p></article>
     </div>
   </div>
 </section>
@@ -380,7 +367,7 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
           <input id="rotation" type="range" min="0" max="360" step="5" value="0">
         </div>
         <div class="summary"><dl id="sumList"></dl></div>
-        <div class="total"><span>Cena celkem</span><strong id="price">0 Kč</strong></div>
+        <div class="total"><span id="priceLabel">Cena celkem</span><strong id="price">0 Kč</strong></div>
       </aside>
     </div>
   </div>
@@ -395,7 +382,7 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
       <p class="lead">Základ plus doplatky za to, co si vyberete.</p>
     </div>
     <table class="reveal"><tbody id="priceTable"></tbody></table>
-    <p class="note">Ceny jsou ukázkové a uvedeny včetně DPH. Konečnou cenu vždy vidíte v konfigurátoru.</p>
+    <p class="note">Ceny fiktivní firmy jsou ukázkové a uvedeny včetně DPH. Všechny střihy v klasické džínovině stojí 2 990 Kč. Dekorativní ozdoby naceníme individuálně nad uvedený součet.</p>
   </div>
 </section>
 
@@ -407,8 +394,8 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
       <h2>Od nápadu k <em>hotovým džínám</em></h2>
     </div>
     <div class="timeline">
-      <div class="tstep reveal"><div class="n">01</div><div><h3>Vyberete si střih</h3><p>Skinny, slim, straight, mom nebo wide leg.</p></div></div>
-      <div class="tstep reveal"><div class="n">02</div><div><h3>Zvolíte barvu a detaily</h3><p>Druh džínoviny, odstín, výška pasu, šití, knoflíky a výšivka.</p></div></div>
+      <div class="tstep reveal"><div class="n">01</div><div><h3>Vyberete si střih</h3><p>Skinny – upnuté, slim, straight – rovné, zvonové nebo wide leg – volné.</p></div></div>
+      <div class="tstep reveal"><div class="n">02</div><div><h3>Zvolíte barvu a detaily</h3><p>Druh džínoviny, odstín, výška pasu, šití, knoflíky a dekorativní ozdoby.</p></div></div>
       <div class="tstep reveal"><div class="n">03</div><div><h3>Zadáte své míry</h3><p>Výška, pas, boky a délka nohavic.</p></div></div>
       <div class="tstep reveal"><div class="n">04</div><div><h3>My džíny ušijeme</h3><p>Podle vašich měr a výběru v naší dílně.</p></div></div>
       <div class="tstep reveal"><div class="n">05</div><div><h3>Džíny doručíme</h3><p>Přes Zásilkovnu po celém Česku i na Slovensko.</p></div></div>
@@ -436,7 +423,7 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
       <h2>Co říkají <em>naši zákazníci</em></h2>
     </div>
     <div class="r-grid">
-      <article class="r-card reveal"><div class="stars" aria-label="5 hvězdiček">★★★★★</div><blockquote>„Konečně džíny, které sedí v pase i na bocích. Už se nevracím k velikostním tabulkám.“</blockquote><cite><b>Tereza K.</b>Střih mom, klasická modrá</cite></article>
+      <article class="r-card reveal"><div class="stars" aria-label="5 hvězdiček">★★★★★</div><blockquote>„Konečně džíny, které sedí v pase i na bocích. Už se nevracím k velikostním tabulkám.“</blockquote><cite><b>Tereza K.</b>Zvonový střih, klasická modrá</cite></article>
       <article class="r-card reveal"><div class="stars" aria-label="5 hvězdiček">★★★★★</div><blockquote>„Konfigurátor je snadný a výsledek přesně odpovídal náhledu. Výšivka na kapse je skvělý detail.“</blockquote><cite><b>Martin S.</b>Střih straight, tmavě modrá</cite></article>
       <article class="r-card reveal"><div class="stars" aria-label="5 hvězdiček">★★★★★</div><blockquote>„Při mé výšce jsem měla vždycky problém s délkou nohavic. Tady je to vyřešené jedním číslem.“</blockquote><cite><b>Jana P.</b>Střih wide leg, světle modrá</cite></article>
     </div>
@@ -452,10 +439,10 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
       <h2>Pojďme si <em>popovídat</em></h2>
       <p class="lead">Nevíte si rady s mírami nebo výběrem střihu? Ozvěte se, rádi poradíme.</p>
       <ul class="c-list">
-        <li><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><div><small>Ateliér</small>Adresu upřesníme</div></li>
+        <li><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><div><small>Ateliér</small>Moravská střední škola<br>Pasteurova 935/8a, 779 00 Olomouc</div></li>
         <li><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>E-mail</small><a href="mailto:fit.denim@seznam.cz">fit.denim@seznam.cz</a></div></li>
         <li><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><small>Telefon</small><a href="tel:+420774620229">774 620 229</a></div></li>
-        <li><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Otevírací doba</small>Upřesníme</div></li>
+        <li><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Otevírací doba</small>10:00–17:00</div></li>
       </ul>
     </div>
     <div class="service reveal" id="mobilni-mereni">
@@ -537,38 +524,45 @@ footer small{display:block;margin-top:24px;opacity:.5;font-size:.78rem}
 'use strict';
 
 /* ------------ DATA (jediný zdroj pravdy pro konfigurátor i ceník) ------------ */
-const BASE = 1890;
+const BASE = 2990;
 const CUTS = [
-  {id:'skinny',  name:'Skinny',   note:'Úzký po celé délce', price:0,   hip:48, hem:26},
-  {id:'slim',    name:'Slim',     note:'Přiléhavý, užší nohavice', price:0, hip:50, hem:32},
-  {id:'straight',name:'Straight', note:'Rovný, klasický', price:0,  hip:52, hem:40},
-  {id:'mom',     name:'Mom',      note:'Volnější boky, zúžené nohavice', price:100, hip:60, hem:34},
-  {id:'wide',    name:'Wide leg', note:'Široké nohavice', price:200, hip:56, hem:58}
+  {id:'skinny', name:'Skinny – upnuté', note:'Přiléhavé po celé délce · v ceně', price:0, hip:39, knee:22, hem:16},
+  {id:'slim', name:'Slim', note:'Užší nohavice · v ceně', price:0, hip:40, knee:25, hem:21},
+  {id:'straight', name:'Straight – rovné', note:'Rovné nohavice · v ceně', price:0, hip:41, knee:31, hem:29},
+  {id:'bell', name:'Zvonové', note:'Od kolen rozšířené · v ceně', price:0, hip:40, knee:24, hem:43},
+  {id:'wide', name:'Wide leg – volné', note:'Volné, široké nohavice · v ceně', price:0, hip:44, knee:43, hem:43}
 ];
 const COLORS = [
-  {id:'light',   name:'Světle modrá',  hex:'#8fb3d9', price:0},
-  {id:'classic', name:'Klasická modrá',hex:'#3f6aa3', price:0},
-  {id:'dark',    name:'Tmavě modrá',   hex:'#1f3556', price:0},
-  {id:'black',   name:'Černá',         hex:'#1b1b1b', price:0},
-  {id:'grey',    name:'Šedá',          hex:'#7d8186', price:0}
+  {id:'light', name:'Světle modrá', family:'blue', hex:'#8fb3d9', price:0},
+  {id:'classic', name:'Klasická modrá', family:'blue', hex:'#3f6aa3', price:0},
+  {id:'dark', name:'Tmavě modrá', family:'blue', hex:'#1f3556', price:0},
+  {id:'grey-light', name:'Světle šedá', family:'grey', hex:'#b7b9bc', price:0},
+  {id:'grey', name:'Klasická šedá', family:'grey', hex:'#7d8186', price:0},
+  {id:'grey-dark', name:'Tmavě šedá', family:'grey', hex:'#44484d', price:0},
+  {id:'black', name:'Černá', family:'black', hex:'#1b1b1b', price:0},
+  {id:'white', name:'Bílá', family:'white', hex:'#eeeDE8', price:0}
+];
+const COLOR_FAMILIES = [
+  {id:'blue', name:'Modrá', hex:'#3f6aa3'}, {id:'grey', name:'Šedá', hex:'#7d8186'},
+  {id:'black', name:'Černá', hex:'#1b1b1b'}, {id:'white', name:'Bílá', hex:'#eeede8'}
 ];
 const FABRICS = [
-  {id:'classic', name:'Klasická džínovina', note:'Pevná bavlněná látka bez elastanu'},
-  {id:'stretch', name:'Pružná džínovina', note:'S elastanem pro volnější pohyb'},
-  {id:'heavy', name:'Těžká džínovina', note:'Silnější látka s vyšší gramáží'}
+  {id:'classic', name:'Klasická džínovina', note:'Všechny střihy za stejnou cenu · v ceně', price:0},
+  {id:'stretch', name:'Pružná džínovina', note:'S elastanem · +500 Kč', price:500},
+  {id:'heavy', name:'Těžká džínovina', note:'Vyšší gramáž · +700 Kč', price:700}
 ];
 const RISES = [
-  {id:'low',  name:'Nízký',   note:'Pod pupkem', price:0, top:78},
-  {id:'mid',  name:'Střední', note:'Pod pasem',  price:0, top:54},
-  {id:'high', name:'Vysoký',  note:'V pase',     price:0, top:30}
+  {id:'low', name:'Nízký', note:'Pod pupkem', price:0, top:62},
+  {id:'mid', name:'Střední', note:'Pod pasem', price:0, top:46},
+  {id:'high', name:'Vysoký', note:'V pase', price:0, top:30}
 ];
 const DETAILS = [
-  {id:'engrave',name:'Gravírování',     note:'Text na knoflíku',  price:190},
-  {id:'stitch', name:'Barva šití',      note:'Vlastní odstín nití',price:90},
-  {id:'buttons',name:'Knoflíky',        note:'Vlastní povrch',     price:150},
-  {id:'zip',    name:'Zip',             note:'Vlastní povrch',     price:190},
-  {id:'embroid',name:'Výšivka z obou stran', note:'Monogram vpředu i vzadu', price:360},
-  {id:'ripped', name:'Potrhaný vzhled', note:'Roztřepená kolena',  price:250}
+  {id:'engrave', name:'Gravírování knoflíku', note:'Vlastní text', price:150},
+  {id:'stitch', name:'Barva šití', note:'Vlastní odstín nití', price:0},
+  {id:'buttons', name:'Kovový prémiový knoflík', note:'Vlastní povrch', price:120},
+  {id:'zip', name:'Zip s ozdobným zakončením', note:'Vlastní povrch', price:150},
+  {id:'ripped', name:'Potrhaný vzhled', note:'Roztřepená kolena', price:300},
+  {id:'decor', name:'Dekorativní ozdoby', note:'Nahrajte obrázek · cena dle návrhu', price:0}
 ];
 const STITCH = [
   {id:'gold',  name:'Zlatá',    hex:'#d6a24f'},
@@ -594,10 +588,10 @@ const by = (arr,id) => arr.find(x=>x.id===id);
 /* ------------ STAV ------------ */
 const state = {
   step:0,
-  cut:'straight', color:'classic', fabric:'classic', rise:'mid',
+  cut:'straight', color:'classic', colorFamily:'blue', fabric:'classic', rise:'mid',
   details:{},                          // id -> true
   stitch:'gold', buttons:'gold', zip:'silver',
-  engraveText:'', embroidText:'F&D',
+  engraveText:'', decorName:'', decorImage:'',
   m:{height:'',waist:'',hips:'',inseam:''}
 };
 
@@ -613,7 +607,8 @@ function jeans(o, back=false){
   const id='j'+(++uid);
   const cut=by(CUTS,o.cut), col=by(COLORS,o.color), rise=by(RISES,o.rise);
   const d=o.details||{};
-  const cx=100, wt=rise.top, wh=44, hh=cut.hip, hy=wt+96, crotch=212, hem=382;
+  const cx=100, wt=rise.top, wh=33, hh=cut.hip, hy=wt+58, crotch=145, hem=382;
+  const knee=270, kneeO=cut.knee+6;
   const hemI=6, hemO=6+cut.hem;
   const stitchHex = d.stitch ? (by(STITCH,o.stitch).hex) : STITCH[0].hex;
   const stitchC = (d.stitch && o.stitch==='tone') ? shade(col.hex,.38) : (stitchHex||'#d6a24f');
@@ -624,15 +619,15 @@ function jeans(o, back=false){
   const L=(x)=>cx-x, R=(x)=>cx+x;
   const body=`M${L(wh)} ${wt} L${R(wh)} ${wt}
     C${R(hh)} ${wt+30},${R(hh)} ${wt+64},${R(hh)} ${hy}
-    L${R(hemO)} ${hem} L${R(hemI)} ${hem}
+    Q${R(kneeO)} ${knee-36},${R(kneeO)} ${knee} L${R(hemO)} ${hem} L${R(hemI)} ${hem}
     C${R(hemI-2)} ${crotch+50},${R(4)} ${crotch+14},${R(2)} ${crotch}
     L${L(2)} ${crotch}
     C${L(4)} ${crotch+14},${L(hemI-2)} ${crotch+50},${L(hemI)} ${hem}
-    L${L(hemO)} ${hem} L${L(hh)} ${hy}
+    L${L(hemO)} ${hem} L${L(kneeO)} ${knee} Q${L(kneeO)} ${knee-36},${L(hh)} ${hy}
     C${L(hh)} ${wt+64},${L(hh)} ${wt+30},${L(wh)} ${wt}Z`;
-  const outer=y=>hh+(hemO-hh)*(y-hy)/(hem-hy);
+  const outer=y=>y<knee?hh+(kneeO-hh)*(y-hy)/(knee-hy):kneeO+(hemO-kneeO)*(y-knee)/(hem-knee);
   const inner=y=>3+(hemI-3)*(y-crotch)/(hem-crotch);
-  const kneeY=292, kcx=(outer(kneeY)+inner(kneeY))/2;
+  const kneeY=270, kcx=(outer(kneeY)+inner(kneeY))/2;
   let s=`<svg viewBox="26 14 148 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Džíny ${back ? 'zezadu' : 'zepředu'}">
   <defs>
     <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
@@ -652,12 +647,12 @@ function jeans(o, back=false){
   <path d="M${L(wh)} ${wt} L${R(wh)} ${wt} L${R(wh)-1} ${wt+17} L${L(wh)+1} ${wt+17}Z" fill="${shade(base,-.08)}" stroke="${dark}" stroke-width="1"/>
   <path d="M${L(wh)+3} ${wt+14} L${R(wh)-3} ${wt+14}" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2"/>
   <path d="M${L(wh)+3} ${wt+3} L${R(wh)-3} ${wt+3}" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2"/>
-  ${[-38,-20,20,38].map(x=>`<rect x="${cx+x-2.5}" y="${wt-2}" width="5" height="22" rx="1" fill="${shade(base,-.12)}" stroke="${dark}" stroke-width=".8"/>`).join('')}
+  ${[-29,-16,16,29].map(x=>`<rect x="${cx+x-2.5}" y="${wt-2}" width="5" height="22" rx="1" fill="${shade(base,-.12)}" stroke="${dark}" stroke-width=".8"/>`).join('')}
   ${back ? `
   <path d="M${L(wh)} ${wt+22} L${cx} ${wt+34} L${R(wh)} ${wt+22} M${cx} ${wt+18} V${crotch}" fill="none" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2"/>
   ${[-1,1].map(side=>{
-    const x=cx+side*27;
-    return `<path d="M${x-15} ${wt+44} h30 l-3 29 -12 8 -12 -8Z" fill="${shade(base,-.07)}" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2"/>`;
+    const x=cx+side*21;
+    return `<path d="M${x-13} ${wt+35} h26 l-2 26 -11 7 -11 -7Z" fill="${shade(base,-.07)}" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2"/>`;
   }).join('')}`
   : `
   <!-- poklopec + zip -->
@@ -677,9 +672,10 @@ function jeans(o, back=false){
   <path d="M${L(wh)-2} ${wt+60} L${L(hemO)+2} ${hem-4}" fill="none" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2" opacity="0"/>
   <path d="M${L(hemI)-1} ${hem-10} L${L(hemO)+1} ${hem-10}" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2"/>
   <path d="M${R(hemI)+1} ${hem-10} L${R(hemO)-1} ${hem-10}" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2"/>
-  <path d="M${L(hh)+3} ${hy} L${L(hemO)+3} ${hem-12}" fill="none" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2" opacity=".75"/>
-  <path d="M${R(hh)-3} ${hy} L${R(hemO)-3} ${hem-12}" fill="none" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2" opacity=".75"/>
-  ${d.embroid ? `<text x="${R(hh*0.52)}" y="${wt+(back?66:80)}" text-anchor="middle" font-size="9" font-style="italic" font-family="Georgia,serif" fill="${(stitchC)}" transform="rotate(-6 ${R(hh*0.52)} ${wt+(back?66:80)})">${esc((o.embroidText||'F&D').slice(0,4))}</text>`:''}
+  <path d="M${L(hh)+3} ${hy} Q${L(kneeO)+3} ${knee-36},${L(kneeO)+3} ${knee} L${L(hemO)+3} ${hem-12}" fill="none" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2" opacity=".75"/>
+  <path d="M${R(hh)-3} ${hy} Q${R(kneeO)-3} ${knee-36},${R(kneeO)-3} ${knee} L${R(hemO)-3} ${hem-12}" fill="none" stroke="${stc}" stroke-width="1" stroke-dasharray="3 2" opacity=".75"/>
+  ${back ? `<text x="121" y="${wt+53}" text-anchor="middle" font-size="4.6" font-family="Inter,Arial,sans-serif" font-weight="600" fill="${stitchC}">fit&amp;denim</text>` : ''}
+  ${!back && d.decor && o.decorImage ? `<image href="${esc(o.decorImage)}" x="112" y="${wt+65}" width="21" height="26" preserveAspectRatio="xMidYMid meet"/>` : ''}
   ${!back && d.ripped ? [-1,1].map(sg=>{const x=cx+sg*kcx;return `<g><path d="M${x-9} ${kneeY-8} l4 -2 3 2 4 -2 3 2 4 -1 1 6 -4 2 -3 -2 -4 2 -3 -2 -4 1z" fill="${light}" opacity=".95"/><path d="M${x-8} ${kneeY-4} h16 M${x-9} ${kneeY} h18 M${x-7} ${kneeY+4} h14" stroke="#fff" stroke-width=".7" opacity=".8" stroke-dasharray="2 1.2"/><path d="M${x-8} ${kneeY+8} l5 -2 4 2 4 -2 4 2" stroke="#fff" stroke-width=".8" fill="none" opacity=".8"/></g>`}).join('') : ''}
   </svg>`;
   return s;
@@ -689,7 +685,7 @@ function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 /* ------------ CENA ------------ */
 function total(){
   let t=BASE;
-  t+=by(CUTS,state.cut).price+by(COLORS,state.color).price+by(RISES,state.rise).price;
+  t+=by(FABRICS,state.fabric).price+by(CUTS,state.cut).price+by(COLORS,state.color).price+by(RISES,state.rise).price;
   DETAILS.forEach(x=>{ if(state.details[x.id]) t+=x.price; });
   return t;
 }
@@ -710,16 +706,16 @@ function sel(label,key,arr){
 function renderStep(){
   const i=state.step; let h='';
   if(i===0) h=`<h3>Vyberte střih</h3><p class="hint">Střih určuje, jak džíny obepnou boky a nohavice.</p>`+optCards(CUTS,'cut');
-  if(i===1) h=`<h3>Vyberte džínovinu</h3><p class="hint">Zvolte druh látky a její odstín.</p>`+optCards(FABRICS,'fabric')+`<h4>Odstín</h4>`+optCards(COLORS,'color',o=>`<div class="sw" style="background:${o.hex}"></div>`);
+  if(i===1) h=`<h3>Vyberte džínovinu</h3><p class="hint">Zvolte druh látky a její odstín.</p>`+optCards(FABRICS,'fabric')+`<h4>Odstín</h4>`+optCards(COLOR_FAMILIES,'colorFamily',o=>`<div class="sw" style="background:${o.hex}"></div>`)+( ['blue','grey'].includes(state.colorFamily) ? `<div class="sub"><h4>Odstín – ${by(COLOR_FAMILIES,state.colorFamily).name.toLowerCase()}</h4>`+optCards(COLORS.filter(c=>c.family===state.colorFamily),'color',o=>`<div class="sw" style="background:${o.hex}"></div>`)+`</div>` : '');
   if(i===2) h=`<h3>Výška pasu</h3><p class="hint">Kde mají džíny sedět na těle.</p>`+optCards(RISES,'rise');
   if(i===3){
-    h=`<h3>Detaily</h3><p class="hint">Vše je volitelné – přidejte, co se vám líbí.</p><div class="opts">`+DETAILS.map(o=>`<button type="button" class="opt" data-d="${o.id}" aria-pressed="${!!state.details[o.id]}"><b>${o.name}</b><small>${o.note} · +${o.price} Kč</small></button>`).join('')+`</div>`;
+    h=`<h3>Detaily</h3><p class="hint">Logo fit&amp;denim na zadní kapse je na všech džínách v ceně. Další detaily jsou volitelné.</p><div class="opts">`+DETAILS.map(o=>`<button type="button" class="opt" data-d="${o.id}" aria-pressed="${!!state.details[o.id]}"><b>${o.name}</b><small>${o.note}${o.id==='decor'?'':o.price?' · +'+o.price+' Kč':' · v ceně'}</small></button>`).join('')+`</div>`;
     const subs=[];
     if(state.details.stitch) subs.push(sel('Barva šití','stitch',STITCH));
     if(state.details.buttons) subs.push(sel('Knoflíky','buttons',METAL));
     if(state.details.zip) subs.push(sel('Zip','zip',METAL));
     if(state.details.engrave) subs.push(`<div class="field"><label for="t-eng">Gravírování na knoflíku (max. 3 znaky)</label><input id="t-eng" type="text" maxlength="3" data-txt="engraveText" value="${esc(state.engraveText)}" placeholder="např. TK"></div>`);
-    if(state.details.embroid) subs.push(`<div class="field"><label for="t-emb">Monogram vpředu i vzadu (max. 4 znaky)</label><input id="t-emb" type="text" maxlength="4" data-txt="embroidText" value="${esc(state.embroidText)}" placeholder="např. F&D"></div>`);
+    if(state.details.decor) subs.push(`<div class="field"><label for="decor-upload">Obrázek dekorativních ozdob</label><input id="decor-upload" type="file" accept="image/png,image/jpeg,image/webp"><p id="decor-status" role="status">${state.decorName?esc(state.decorName):'PNG, JPG nebo WebP, nejvýše 5 MB.'}</p><p>Cenu potvrdíme podle návrhu. Obrázek se ukládá jen do tohoto náhledu; přiložte jej také k e-mailové objednávce.</p>${state.decorImage?`<img src="${esc(state.decorImage)}" alt="Předloha dekorativních ozdob" style="max-height:160px;max-width:100%">`:''}</div>`);
     if(subs.length) h+=`<div class="sub">${subs.join('')}</div>`;
   }
   if(i===4){
@@ -728,7 +724,7 @@ function renderStep(){
   body.innerHTML=h;
   $('#prev').style.visibility = i===0?'hidden':'visible';
   const nx=$('#next');
-  nx.textContent = i===STEPS.length-1 ? 'Vytvořit objednávku' : 'Pokračovat →';
+  nx.textContent = i===STEPS.length-1 ? 'Vytvořit objednávku' : 'Pokračovat';
   errEl.textContent='';
   stepsBar();
 }
@@ -744,15 +740,22 @@ function renderAngle(refresh=false){
   const profile = angle === 90 || angle === 270;
   const side = profile ? 'Z boku' : back ? 'Zezadu' : 'Zepředu';
   stageEl.firstElementChild.style.transform = `scaleX(${Math.max(.04,Math.abs(Math.cos(angle * Math.PI / 180)))})`;
-  $('#viewSide').textContent = side;
+  $('#viewSide').textContent = `${side} · ${angle}°`;
   rotation.setAttribute('aria-valuetext', `${angle}° · ${side}`);
 }
 rotation.addEventListener('input',()=>renderAngle());
+rotation.addEventListener('change',()=>renderAngle());
+let dragStart;
+stageEl.addEventListener('pointerdown',e=>{dragStart={x:e.clientX,angle:Number(rotation.value)};stageEl.setPointerCapture(e.pointerId);});
+stageEl.addEventListener('pointermove',e=>{if(!dragStart)return;rotation.value=((dragStart.angle+(e.clientX-dragStart.x)*1.5)%360+360)%360;renderAngle();});
+stageEl.addEventListener('pointerup',()=>{dragStart=null;});
+stageEl.addEventListener('pointercancel',()=>{dragStart=null;});
 function renderPreview(){
   renderAngle(true);
   const rows=summaryRows();
   sumEl.innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
   priceEl.textContent=kc(total());
+  $('#priceLabel').textContent=state.details.decor?'Cena bez ozdob':'Cena celkem';
 }
 function detailLabel(){
   const a=DETAILS.filter(x=>state.details[x.id]).map(x=>{
@@ -761,9 +764,9 @@ function detailLabel(){
     if(x.id==='buttons') n+=` (${by(METAL,state.buttons).name.toLowerCase()})`;
     if(x.id==='zip') n+=` (${by(METAL,state.zip).name.toLowerCase()})`;
     if(x.id==='engrave') n+=` („${state.engraveText||'F&D'}“)`;
-    if(x.id==='embroid') n+=` („${state.embroidText||'F&D'}“)`;
+    if(x.id==='decor') n+=state.decorName?` (${state.decorName}, cena dle návrhu)`:' (bez předlohy, cena dle návrhu)';
     return n;});
-  return a.length?a.join(', '):'bez dalších detailů';
+  return 'logo fit&denim na zadní kapse v ceně'+(a.length?'; '+a.join(', '):'');
 }
 function summaryRows(){
   const m=state.m;
@@ -781,10 +784,26 @@ function summaryRows(){
 body.addEventListener('click',e=>{
   const o=e.target.closest('.opt'); if(!o) return;
   if(o.dataset.k){ state[o.dataset.k]=o.dataset.v; body.querySelectorAll(`.opt[data-k="${o.dataset.k}"]`).forEach(b=>b.setAttribute('aria-pressed',b===o)); }
+  if(o.dataset.k==='colorFamily'){ state.color=({blue:'classic',grey:'grey',black:'black',white:'white'})[state.colorFamily]; renderStep(); }
   if(o.dataset.d){ state.details[o.dataset.d]=!state.details[o.dataset.d]; renderStep(); }
   renderPreview();
 });
-body.addEventListener('change',e=>{
+body.addEventListener('change',async e=>{
+  if(e.target.id==='decor-upload'){
+    const file=e.target.files[0]; if(!file) return;
+    const status=$('#decor-status');
+    if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024){status.textContent='Vyberte PNG, JPG nebo WebP do 5 MB.';e.target.value='';return;}
+    try{
+      const image=await createImageBitmap(file);
+      const canvas=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(image.width,image.height));
+      canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);
+      canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height); image.close();
+      state.decorImage=canvas.toDataURL('image/png'); state.decorName=file.name;
+      renderStep();renderPreview();
+    }catch(_){status.textContent='Obrázek nelze načíst. Vyberte jiný soubor.';}
+    return;
+  }
+
   const s=e.target.dataset.sel; if(s){ state[s]=e.target.value; renderPreview(); }
 });
 body.addEventListener('input',e=>{
@@ -818,8 +837,9 @@ function renderPriceTable(){
   const row=(n,p,cls)=>`<tr class="${cls||''}"><td>${n}</td><td class="${p===0?'free':''}">${p===0?'v ceně':'+ '+kc(p)}</td></tr>`;
   let h=`<tr class="base"><td>Džíny na míru – základní cena</td><td>${kc(BASE)}</td></tr>`;
   h+=`<tr class="cat"><td colspan="2">Střih</td></tr>`+CUTS.map(c=>row(c.name,c.price)).join('');
-  h+=`<tr class="cat"><td colspan="2">Denim a výška pasu</td></tr>`+row('Všechny druhy džínoviny',0)+row('Všech 5 odstínů denimu',0)+row('Nízký, střední i vysoký pas',0);
-  h+=`<tr class="cat"><td colspan="2">Detaily</td></tr>`+DETAILS.map(d=>row(d.name,d.price)).join('');
+  h+=`<tr class="cat"><td colspan="2">Denim a výška pasu</td></tr>`+FABRICS.map(f=>row(f.name,f.price)).join('')+row('Všechny barvy a odstíny',0)+row('Nízký, střední i vysoký pas',0);
+  h+=`<tr class="cat"><td colspan="2">Detaily</td></tr>`+row('Logo fit&amp;denim na zadní kapse',0)+DETAILS.filter(d=>d.id!=='decor').map(d=>row(d.name,d.price)).join('')+`<tr><td>Dekorativní ozdoby podle obrázku</td><td>Dle návrhu</td></tr>`;
+  h+=`<tr class="cat"><td colspan="2">Služby navíc</td></tr>`+row('Individuální měření',0)+row('První zkouška',0)+row('Jedna drobná úprava po ušití',0)+`<tr><td>Každá další úprava</td><td>od 200 Kč</td></tr>`;
   $('#priceTable').innerHTML=h;
 }
 
@@ -827,22 +847,22 @@ function renderPriceTable(){
 const PRESETS=[
   {title:'Klasika',cut:'straight',color:'classic',rise:'mid',details:{}},
   {title:'Noční město',cut:'skinny',color:'black',rise:'mid',details:{stitch:1,buttons:1},stitch:'white',buttons:'silver'},
-  {title:'Retro víkend',cut:'mom',color:'light',rise:'high',details:{ripped:1,embroid:1},embroidText:'F&D'},
+  {title:'Retro víkend',cut:'bell',color:'light',rise:'high',details:{ripped:1},},
   {title:'Ulice',cut:'wide',color:'dark',rise:'high',details:{stitch:1,engrave:1},stitch:'orange',engraveText:'F&D'},
   {title:'Šedá elegance',cut:'slim',color:'grey',rise:'mid',details:{zip:1,buttons:1},zip:'black',buttons:'black'},
-  {title:'Zlatý detail',cut:'slim',color:'dark',rise:'low',details:{embroid:1,stitch:1,buttons:1,zip:1},stitch:'gold',buttons:'gold',zip:'gold',embroidText:'F&D'}
+  {title:'Zlatý detail',cut:'slim',color:'white',rise:'low',details:{stitch:1,buttons:1,zip:1},stitch:'gold',buttons:'gold',zip:'gold',}
 ];
 function renderGallery(){
   $('#gallery').innerHTML=PRESETS.map((p,i)=>{
-    const o=Object.assign({stitch:'gold',buttons:'gold',zip:'silver',engraveText:'F&D',embroidText:'F&D'},p);
+    const o=Object.assign({stitch:'gold',buttons:'gold',zip:'silver',engraveText:'F&D',},p);
     return `<article class="g-item reveal">${jeans(o)}<h3>${p.title}</h3><p>${by(CUTS,p.cut).name} · ${by(COLORS,p.color).name} · ${by(RISES,p.rise).name.toLowerCase()} pas</p><button class="use" type="button" data-p="${i}">Použít návrh</button></article>`;
   }).join('');
 }
 $('#gallery').addEventListener('click',e=>{
   const b=e.target.closest('.use'); if(!b) return;
   const p=PRESETS[+b.dataset.p];
-  Object.assign(state,{cut:p.cut,color:p.color,rise:p.rise,details:Object.assign({},p.details)});
-  ['stitch','buttons','zip','engraveText','embroidText'].forEach(k=>{ if(p[k]!==undefined) state[k]=p[k]; });
+  Object.assign(state,{cut:p.cut,color:p.color,rise:p.rise,colorFamily:by(COLORS,p.color).family,details:Object.assign({},p.details),decorImage:'',decorName:''});
+  ['stitch','buttons','zip','engraveText'].forEach(k=>{ if(p[k]!==undefined) state[k]=p[k]; });
   state.step=3; renderStep(); renderPreview(); go('konfigurator');
 });
 
@@ -851,12 +871,12 @@ function renderOrderSummary(){
   const box=$('#orderSummary');
   const ready=MEASURES.every(m=>{const v=parseFloat(String(state.m[m.id]).replace(',','.'));return !isNaN(v)&&v>=m.min&&v<=m.max;});
   const rows=summaryRows();
-  box.innerHTML=`<ul>${rows.map(r=>`<li><span>${r[0]}</span><span>${esc(r[1])}</span></li>`).join('')}</ul><div class="tot"><span>Cena celkem</span><strong>${kc(total())}</strong></div>`
+  box.innerHTML=`<ul>${rows.map(r=>`<li><span>${r[0]}</span><span>${esc(r[1])}</span></li>`).join('')}</ul><div class="tot"><span>${state.details.decor?'Cena bez ozdob':'Cena celkem'}</span><strong>${kc(total())}</strong></div>`
     +(ready?'':`<p class="empty" style="margin-top:14px">Chybí vám ještě míry – doplňte je v posledním kroku konfigurátoru.</p>`);
 }
 function orderText(name){
   const rows=summaryRows().map(r=>`${r[0]}: ${r[1]}`).join('\n');
-  return `Objednávka Fit & Denim\nZákazník: ${name}\n${rows}\nCena celkem: ${kc(total())}`;
+  return `Objednávka Fit & Denim\nZákazník: ${name}\n${rows}\n${state.details.decor?'Cena bez ozdob':'Cena celkem'}: ${kc(total())}`;
 }
 $('#orderForm').addEventListener('submit',e=>{
   e.preventDefault();
